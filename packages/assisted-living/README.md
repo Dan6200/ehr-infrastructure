@@ -205,3 +205,22 @@ Before deploying, ensure these Google Cloud resources are provisioned:
     _(Note: If using `--vpc-egress=private-ranges-only`, NAT is not strictly needed for public internet access, but is a good practice for consistent egress.)_
 
 ---
+
+## Real KMS resident update smoke test
+
+Run from this package with staging Application Default Credentials (or
+GOOGLE*APPLICATION_CREDENTIALS), NEXT_PUBLIC_FB_PROJECT_ID,
+NEXT_PUBLIC_DATABASE_ID, and all four KEK*\*\_PATH values configured.
+The identity needs Firestore read/write and KMS encrypt/decrypt permission
+on the configured staging keys.
+
+    KMS_SMOKE_DATABASE=staging-beta pnpm test:kms
+
+KMS_SMOKE_DATABASE must equal NEXT_PUBLIC_DATABASE_ID. Use staging resources.
+The command creates a unique synthetic provider, exercises resident creation,
+partial update without facility_id, real KMS decryption, and checks that wrapped
+keys stay unchanged. It recursively removes its provider in a finally block.
+If cleanup fails, remove only the kms-smoke-\* provider identified by that run.
+Authentication is mocked; this checks the configured ADC identity, not browser
+sign-in or the deployed application's runtime identity unless those match.
+This command is excluded from normal unit and emulator suites.

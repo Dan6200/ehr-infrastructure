@@ -20,6 +20,7 @@ const config: Config = {
   },
   setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'], // Optional: for setup files
   testPathIgnorePatterns: [
+    '<rootDir>/test-data/resident.kms-smoke.test.ts',
     '<rootDir>/node_modules/',
     '<rootDir>/.next/',
     '<rootDir>/.*\\.integration\\.test\\.ts$',
