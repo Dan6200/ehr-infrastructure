@@ -13,6 +13,7 @@ const config: Config = {
     '^#root/(.*)$': '<rootDir>/$1',
     '^server-only$': '<rootDir>/test-data/empty.ts',
   },
+  setupFiles: ['<rootDir>/test-data/kmsEnvSetup.ts'],
   setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
   testMatch: ['<rootDir>/test-data/resident.kms-smoke.test.ts'],
   testPathIgnorePatterns: ['<rootDir>/node_modules/', '<rootDir>/.next/'],
