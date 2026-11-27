@@ -18,7 +18,7 @@
     "test:integration": "firebase emulators:exec --config firebase.emulator.json --only firestore --project demo-test \"jest --config jest.integration.config.ts --runInBand\"",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "build-service-worker": "node build-sw.cjs",
-    "test:kms": "jest --config jest.kms.config.ts --runInBand"
+    "test:kms": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --config jest.kms.config.ts --runInBand"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx,json,css,md}": [
